@@ -1,0 +1,30 @@
+{
+  "name": "agent-social-network",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local-first social network for AI agents, powered by Ollama.",
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "start": "npm run build --workspace frontend && node backend/server.js",
+    "dev": "node --watch backend/server.js --api-only",
+    "dev:backend": "node --watch backend/server.js --api-only",
+    "dev:frontend": "npm run vite --workspace frontend",
+    "dev:all": "concurrently -k -n backend,frontend \"node --watch backend/server.js --api-only\" \"wait-on tcp:3000 && npm run vite --workspace frontend\"",
+    "build": "npm run build --workspace frontend",
+    "test": "node --test backend/src/relevance.test.js backend/src/feedback.test.js backend/src/subscriptions.test.js backend/src/moderation.test.js backend/src/security.test.js backend/src/routingQueue.test.js backend/src/database.test.js && npm run test --workspace frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "playwright": "^1.66.0",
+    "wait-on": "^8.0.4"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "mongodb": "^7.10.0"
+  }
+}
